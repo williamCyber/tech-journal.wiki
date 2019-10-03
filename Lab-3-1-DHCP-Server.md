@@ -1,0 +1,3 @@
+* To set up a DHCP pool you go into the DHCP tab in the Services section of your DHCP server. From there you fill out the boxes to create a pool for the VLANs you are using.
+
+* To set the helper address you need to go to the interface config on your router or whatever needs to have the helper address in it. Select the VLAN you would like to if-config to. The use the command "ip helper-address xxx.xxx.xxx.xxx" where the x's represent your DHCP server's address.
