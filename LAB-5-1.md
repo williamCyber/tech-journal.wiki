@@ -1,0 +1,5 @@
+* To set the NAT interfaces you need to elevate to config t and then configure the interface the traffic will be moving on. Once in config-if, use the command "ip address xxx.xxx.xxx.xxx yyy.yyy.yyy.yyy" where x is the interfaces address for the subnet on that side and y is the subnet mask. Then use "no shutdown" to ensure your changes will stay.
+
+* To configure a static NAT you will first need to define the inside and outside of your interfaces. To do this elevate to config t. Now, lets say we have the two interfaces FE 0/0 and FE 0/1. First, config-if to FE 0/0 using "interface fastethernet 0/0". Then to define it as inside you run the command, "ip nat inside". That is now the inside interface for the router you are configuring. After a quick exit you can go back in and use the same commands to set the outside NAT. 
+Following all of this you then run one final command to create the static rule. With the command, "ip nat inside source static xxx.xxx.xxx.xxx yyy.yyy.yyy.yyy" you are telling your router that when traffic from the inside interface hits the router, if it is looking for ip address y it should be sent along the interface with ip address x.
+ 
